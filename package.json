@@ -1,6 +1,6 @@
 {
   "name": "@kewen/dsh-voice",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "repository": {
     "type": "git",
     "url": "https://github.com/Hu9956/dsh-voice.git"
@@ -17,7 +17,8 @@
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
   },
   "dsh": {
     "meta": {
@@ -74,7 +75,8 @@
     "lib/client.js.map",
     "cordis.patch.yml",
     "README.md",
-    "icon.svg"
+    "icon.svg",
+    "locale/"
   ],
   "devDependencies": {
     "@deepseek-ai/cordis": "4.0.4",
