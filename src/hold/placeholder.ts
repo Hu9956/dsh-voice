@@ -20,35 +20,33 @@ export function plainHintFor(official: string, mode: PlaceholderMode): string {
   return mode === 'phone' ? PHONE_VOICE_LABEL : `${official}, ${DESKTOP_VOICE_LABEL}`
 }
 
+/** 对齐 @kewen/dsh-ui v0.2.25 Lucide `mic`（24×24 视框、1.00px 恒定光学线宽：14→1.7、16→1.5）。 */
 function createPlaceholderMic(doc: Document, mode: PlaceholderMode): SVGSVGElement {
+  const size = mode === 'phone' ? 16 : 14
+  const strokeWidth = mode === 'phone' ? '1.5' : '1.7'
   const svg = doc.createElementNS(SVG_NS, 'svg')
-  svg.setAttribute('class', 'vh-ph-mic')
-  svg.setAttribute('viewBox', '0 0 16 16')
+  svg.setAttribute('class', 'dsh-icon vh-ph-mic')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('width', String(size))
+  svg.setAttribute('height', String(size))
   svg.setAttribute('fill', 'none')
   svg.setAttribute('stroke', 'currentColor')
-  svg.setAttribute('stroke-width', mode === 'phone' ? '1' : '1.35')
+  svg.setAttribute('stroke-width', strokeWidth)
   svg.setAttribute('stroke-linecap', 'round')
   svg.setAttribute('stroke-linejoin', 'round')
+  svg.setAttribute('focusable', 'false')
   svg.setAttribute('aria-hidden', 'true')
-  const rect = doc.createElementNS(SVG_NS, 'rect')
-  const path = doc.createElementNS(SVG_NS, 'path')
-  if (mode === 'phone') {
-    // 手机端字号强制 16px（1em = 16px）：对齐官方 Regular 图标线宽 1，且全部边落在 .5 半像素中心以消除 2x/3x 亚像素发虚发粗
-    rect.setAttribute('x', '5.5')
-    rect.setAttribute('y', '1.5')
-    rect.setAttribute('width', '5')
-    rect.setAttribute('height', '8')
-    rect.setAttribute('rx', '2.5')
-    path.setAttribute('d', 'M3.5 7a4.5 4.5 0 0 0 9 0M8 11.5v3M5.5 14.5h5')
-  } else {
-    rect.setAttribute('x', '5.6')
-    rect.setAttribute('y', '1.75')
-    rect.setAttribute('width', '4.8')
-    rect.setAttribute('height', '7.65')
-    rect.setAttribute('rx', '2.4')
-    path.setAttribute('d', 'M3.4 7a4.6 4.6 0 0 0 9.2 0M8 11.6v2.65M5.6 14.25h4.8')
-  }
-  svg.append(rect, path)
+  const stem = doc.createElementNS(SVG_NS, 'path')
+  stem.setAttribute('d', 'M12 19v3')
+  const cradle = doc.createElementNS(SVG_NS, 'path')
+  cradle.setAttribute('d', 'M19 10v2a7 7 0 0 1-14 0v-2')
+  const capsule = doc.createElementNS(SVG_NS, 'rect')
+  capsule.setAttribute('x', '9')
+  capsule.setAttribute('y', '2')
+  capsule.setAttribute('width', '6')
+  capsule.setAttribute('height', '13')
+  capsule.setAttribute('rx', '3')
+  svg.append(stem, cradle, capsule)
   return svg
 }
 

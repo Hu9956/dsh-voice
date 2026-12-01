@@ -1,4 +1,4 @@
-import { Button } from '@kewen/dsh-ui'
+import { Button, isImeComposing } from '@kewen/dsh-ui'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Phase } from './controller'
 import { createPlaceholderController, type PlaceholderMode } from './placeholder'
@@ -420,7 +420,7 @@ function useEscapeCancel(sessionId: string, phase: Phase): void {
   useEffect(() => {
     if (!active) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+      if (isImeComposing(event) || event.key !== 'Escape') return
       event.preventDefault()
       event.stopPropagation()
       sessionEntry(sessionId).controller.cancel()
@@ -535,7 +535,7 @@ function Waveform({ recording, armed }: { recording: { amplitude(): number }, ar
     const draw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = colorRef.current || '#3b82f6'
+      ctx.fillStyle = colorRef.current || '#317cff'
       for (let i = 0; i < bars; i++) {
         const amp = levels[bars - 1 - i] ?? 0
         const bh = maxH * (0.12 + Math.min(1, amp * 5) * 0.88)

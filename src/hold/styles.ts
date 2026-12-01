@@ -11,8 +11,7 @@ export const css = `
 
 .vh-ph-mic {
   display: inline-block;
-  width: 1em; height: 1em;
-  margin: 0 2px 0 -1px;
+  margin: 0 3px 0 -1px;
   vertical-align: -0.15em;
 }
 [data-vh-ph="phone"] .vh-ph-mic {
@@ -97,7 +96,7 @@ export const css = `
 
 /* 录音中：输入框描一圈主题色 */
 [data-composer-card][data-vh-holding] {
-  box-shadow: 0 0 0 1.5px var(--dsw-alias-state-business-primary), var(--dsw-elevation-soft, none);
+  box-shadow: 0 0 0 var(--dsw-focus-ring-width, 2px) var(--dsw-alias-state-business-primary), var(--dsw-elevation-soft, none);
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .vh-status {

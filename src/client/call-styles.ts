@@ -46,7 +46,7 @@ export const callCss = `
   position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 6;
   isolation: isolate;
   width: max-content; max-width: min(320px, 80vw); padding: 6px 12px;
-  border-radius: var(--dsw-radius-md, 10px);
+  border-radius: var(--dsw-radius-md, 12px);
   corner-shape: var(--dsh-corner-shape, var(--dsw-corner-shape, round));
   font-size: var(--dsh-text-sm, 12px); line-height: 18px; white-space: normal;
   color: var(--dsw-alias-label-primary);

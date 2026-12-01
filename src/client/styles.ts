@@ -31,7 +31,7 @@ export const css = `
 .vr-toggle[data-speaking], .vr-speak[data-speaking] { color: var(--dsw-alias-state-business-primary); }
 .vr-toggle[data-speaking]::after, .vr-speak[data-speaking]::after {
   content: ''; position: absolute; inset: 3px;
-  border-radius: 6px;
+  border-radius: max(0px, calc(var(--dsw-radius-sm, 8px) - 3px));
   corner-shape: var(--dsh-corner-shape, var(--dsw-corner-shape, round));
   border: 1.5px solid currentColor; opacity: .5;
 }
