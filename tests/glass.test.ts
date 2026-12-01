@@ -365,3 +365,8 @@ test('样式引用计数挂载、通话挂断 danger-solid 按钮与 beginGlobal
 
   stopDrag()
 })
+
+test('回复操作栏 .vr-speak 静息色对齐宿主 --dsw-alias-label-tertiary，与 .vr-toggle 解耦', () => {
+  assert.match(baseCss, /\.vr-speak\s*\{\s*color:\s*var\(--dsw-alias-label-tertiary\);\s*\}/)
+  assert.match(baseCss, /\.vr-toggle,\s*\.vr-speak\s*\{[\s\S]*?color:\s*var\(--dsw-alias-label-secondary\);/)
+})

@@ -12,6 +12,8 @@ export const css = `
   background: transparent;
   transition: background-color var(--dsh-dur-hover, 120ms) ease, color var(--dsh-dur-hover, 120ms) ease;
 }
+/* 回复下方操作栏按钮与宿主复制/赞/踩/分支同排，静息色对齐 label-tertiary */
+.vr-speak { color: var(--dsw-alias-label-tertiary); }
 @media (hover: hover) {
   .vr-toggle:hover, .vr-speak:hover {
     color: var(--dsw-alias-label-primary);
